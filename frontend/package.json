@@ -1,5 +1,5 @@
 {
-  "name": "queuewise-client",
+  "name": "queuewise-frontend",
   "private": true,
   "version": "1.0.0",
   "type": "module",

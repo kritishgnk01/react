@@ -1,8 +1,23 @@
+import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
-const rootEnvPath = path.resolve(process.cwd(), '.env');
-dotenv.config({ path: rootEnvPath });
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const backendEnvPath = path.resolve(__dirname, '../.env');
+const rootEnvPath = path.resolve(__dirname, '../../.env');
+
+// Load from backend/.env and root .env without letting empty entries shadow populated values
+for (const envPath of [backendEnvPath, rootEnvPath]) {
+  if (fs.existsSync(envPath)) {
+    const parsed = dotenv.parse(fs.readFileSync(envPath));
+    for (const [key, value] of Object.entries(parsed)) {
+      if (!process.env[key] || !process.env[key].trim()) {
+        process.env[key] = value;
+      }
+    }
+  }
+}
 
 const PLACEHOLDER_MARKERS = [
   '<username>',

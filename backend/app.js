@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -44,11 +45,12 @@ export function createApp() {
   app.use('/api/chat', chatRoutes);
 
   // Serve production Vite build if present
-  const clientDistDir = path.resolve(process.cwd(), 'client', 'dist');
-  if (fs.existsSync(clientDistDir)) {
-    app.use(express.static(clientDistDir));
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const frontendDistDir = path.resolve(__dirname, '..', 'frontend', 'dist');
+  if (fs.existsSync(frontendDistDir)) {
+    app.use(express.static(frontendDistDir));
     app.get(/^(?!\/api).*/, (_req, res) => {
-      res.sendFile(path.join(clientDistDir, 'index.html'));
+      res.sendFile(path.join(frontendDistDir, 'index.html'));
     });
   }
 

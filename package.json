@@ -5,14 +5,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently -n API,WEB -c cyan,blue \"node --watch server/server.js\" \"npm --prefix client run dev\"",
-    "dev:server": "node --watch server/server.js",
-    "dev:client": "npm --prefix client run dev",
-    "build": "npm --prefix client run build",
-    "start": "node server/server.js",
-    "seed": "node server/seed.js",
-    "test": "vitest run",
-    "install:all": "npm install && npm --prefix client install"
+    "dev": "concurrently -n API,WEB -c cyan,blue \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "seed": "npm --prefix backend run seed",
+    "test": "npm --prefix backend test",
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",

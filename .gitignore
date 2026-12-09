@@ -1,15 +1,18 @@
 # Dependencies
 node_modules/
-client/node_modules/
+backend/node_modules/
+frontend/node_modules/
 
 # Environment
 .env
+backend/.env
+frontend/.env
 .env.local
 .env.*.local
 
 # Build outputs
 dist/
-client/dist/
+frontend/dist/
 build/
 
 # Logs & OS files
@@ -18,7 +21,7 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
-# Test coverage
+# Test coverage & TS incremental
 coverage/
 .vitest/
 *.tsbuildinfo
