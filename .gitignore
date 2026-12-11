@@ -25,3 +25,9 @@ Thumbs.db
 coverage/
 .vitest/
 *.tsbuildinfo
+
+# Protect all environment files
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
