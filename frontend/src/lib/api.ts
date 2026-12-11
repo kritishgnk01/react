@@ -37,7 +37,9 @@ export async function apiRequest<T>(
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const response = await fetch(`/api${path}`, {
+  const API_BASE_URL = import.meta.env.VITE_API_URL;
+
+const response = await fetch(`${API_BASE_URL}/api/${path}`, {
     ...options,
     headers,
   });
