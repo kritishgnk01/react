@@ -39,11 +39,13 @@ export async function apiRequest<T>(
 
   const API_BASE_URL = import.meta.env.VITE_API_URL;
 
-const response = await fetch(`${API_BASE_URL}/api/${path}`, {
+const response = await fetch(
+  `${API_BASE_URL.replace(/\/+$/, '')}/api/${path.replace(/^\/+/, '')}`,
+  {
     ...options,
     headers,
-  });
-
+  }
+);
   const contentType = response.headers.get('content-type') || '';
   const data = contentType.includes('application/json')
     ? await response.json().catch(() => ({}))
